@@ -25,7 +25,7 @@ services:
     container_name: vllm_embedder
     ports:
     - ${EMBEDDER_PORT}:${EMBEDDER_PORT}
-    command: --model BAAI/bge-m3  --runner pooling --gpu-memory-utilization 0.5 --host ${EMBEDDER_HOST} --port ${EMBEDDER_PORT} --download-dir /root/.cache/huggingface
+    command: --model BAAI/bge-m3  --runner pooling --gpu-memory-utilization 0.3 --host ${EMBEDDER_HOST} --port ${EMBEDDER_PORT} --download-dir /root/.cache/huggingface
     deploy:
       resources:
         reservations:

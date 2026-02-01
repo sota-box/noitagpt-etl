@@ -99,8 +99,18 @@ def main():
 
         # this block to add links_data to all chunks:
         links_data = re.findall(pattern="{{https:.*}}", string=doc_content)
+
+        # process_links:
+        for link in links_data:
+            link = link.replace("_ ", ":_")
+            link = link.replace(" ", "%20")
+
         doc_content = re.sub(pattern="{{https:.*}}", string=doc_content, repl='')
         filename = Path(path).stem
+        
+        # filename to include in link later:
+        filename  = filename.replace("_ ", ":_")
+        filename  = filename.replace(" ", "%20")
         doc = Document(
             page_content=doc_content,
             metadata={"page_link": f"https://noita.wiki.gg/{filename}",

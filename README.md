@@ -11,7 +11,7 @@
 - You tweak gpu-memory-utilization as dependig on total gpu size. bge-m3 needs 1-1.5 Gb of VRAM. 
 
 #### Notes
-- Use host 0.0.0.0 if running locally
+- Use host 0.0.0.0 if running locally, tweak env variables in .env file based on `.env.example` file
 - All settings were calculated for 8 gb gpu rtx 4060 mobile
 - vllm start may take some time. Check EMBEDDER_HOST:PORT url to check. If connection resets that means model is still loading.
 - Succesfull loading message be like `(APIServer pid=1) INFO 12-19 09:15:36 [api_server.py:1847] Starting vLLM API server 0 on http://localhost:5000⁠`
